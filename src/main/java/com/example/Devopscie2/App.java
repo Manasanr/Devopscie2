@@ -1,40 +1,22 @@
 package com.example.Devopscie2;
-import java.util.Scanner;
 
 public class App {
+    // Vulnerability: Hardcoded password (java:S2068)
+    private static final String PASSWORD = "admin12345";
+
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+        // Code Smell: Unused local variable (java:S1481)
+        int unusedVariable = 42;
 
-        System.out.print("Enter two numbers: ");
-        double a = sc.nextDouble();
-        double b = sc.nextDouble();
+        // Code Smell: Standard output should not be used directly (java:S106)
+        System.out.println("Starting application...");
 
-        System.out.print("Enter operator (+, -, *, /): ");
-        char op = sc.next().charAt(0);
-
-        switch (op) {
-            case '+':
-                System.out.println(a + b);
-                break;
-
-            case '-':
-                System.out.println(a - b);
-                break;
-
-            case '*':
-                System.out.println(a * b);
-                break;
-
-            case '/':
-                if (b != 0)
-                    System.out.println(a / b);
-                else
-                    System.out.println("Cannot divide by zero");
-                break;
-
-            default:
-                System.out.println("Invalid operator");
+        try {
+            String text = null;
+            // Bug: NullPointerException will be thrown (java:S2259)
+            System.out.println(text.length());
+        } catch (Exception e) {
+            // Code Smell: Empty catch block (java:S108)
         }
-        sc.close();
     }
 }
